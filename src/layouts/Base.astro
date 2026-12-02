@@ -1,0 +1,42 @@
+---
+// Plantilla común de la página: <head>, fuentes, estilos y el cuerpo que se le pase.
+import '../styles/estilos.css';
+
+interface Props {
+  titulo: string;
+  descripcion: string;
+}
+
+const { titulo, descripcion } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    <meta name="theme-color" content="#f3f5fa" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#060a13" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script is:inline>
+      // Aplica el modo claro u oscuro y el color de la asignatura elegidos antes de pintar, para que no parpadee.
+      try {
+        var tema = JSON.parse(localStorage.getItem('smr.v1.tema'));
+        if (tema === 'claro' || tema === 'oscuro') document.documentElement.setAttribute('data-tema', tema);
+        var cfg = JSON.parse(localStorage.getItem('smr.v1.config'));
+        if (cfg && cfg.asignatura) document.documentElement.setAttribute('data-asig', cfg.asignatura);
+      } catch (e) {}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Inter:wght@400..700&display=swap"
+    />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

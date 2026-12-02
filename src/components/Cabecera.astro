@@ -1,0 +1,65 @@
+---
+// Cabecera fija con el logo y el botón de modo claro/oscuro.
+// Qué icono y texto enseña el botón lo decide el CSS; el script solo cambia el modo al pulsar.
+---
+
+<header class="cabecera">
+  <div class="contenedor cabecera-fila">
+    <a class="marca" href="/" id="ir-inicio">
+      <span class="marca-logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="8" y="2" width="8" height="4" rx="1"></rect>
+          <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+          <path d="m9 14 2 2 4-4"></path>
+        </svg>
+      </span>
+      <span>Exámenes <b>SMR</b></span>
+    </a>
+    <span class="cabecera-sub">Tipo test · 1.º SMR</span>
+    <button type="button" class="boton-tema" id="cambiar-tema" aria-label="Cambiar de modo claro u oscuro">
+      <span class="en-claro">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        Oscuro
+      </span>
+      <span class="en-oscuro">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="5"></circle>
+          <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
+        </svg>
+        Claro
+      </span>
+    </button>
+  </div>
+</header>
+
+<script>
+  import { CLAVES, guardar } from '../lib/almacen';
+
+  // Por defecto se sigue el modo del sistema; si se elige con el botón, se recuerda.
+  const boton = document.getElementById('cambiar-tema');
+  const oscuroSistema = window.matchMedia('(prefers-color-scheme: dark)');
+
+  function temaActual(): 'claro' | 'oscuro' {
+    const t = document.documentElement.getAttribute('data-tema');
+    if (t === 'claro' || t === 'oscuro') return t;
+    return oscuroSistema.matches ? 'oscuro' : 'claro';
+  }
+
+  function etiquetar() {
+    const accion = temaActual() === 'oscuro' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro';
+    boton?.setAttribute('aria-label', accion);
+    boton?.setAttribute('title', accion);
+  }
+
+  boton?.addEventListener('click', () => {
+    const nuevo = temaActual() === 'oscuro' ? 'claro' : 'oscuro';
+    document.documentElement.setAttribute('data-tema', nuevo);
+    guardar(CLAVES.tema, nuevo);
+    etiquetar();
+  });
+
+  oscuroSistema.addEventListener('change', etiquetar);
+  etiquetar();
+</script>

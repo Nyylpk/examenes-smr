@@ -1,0 +1,17 @@
+# Dependencias (se instalan con npm install)
+node_modules/
+
+# Lo que genera Astro al compilar
+dist/
+.astro/
+
+# Archivos temporales de Wrangler (Cloudflare)
+.wrangler/
+
+# Variables de entorno y secretos, por si algún día se usan
+.env
+.env.*
+
+# Sistema
+.DS_Store
+Thumbs.db

@@ -1,0 +1,28 @@
+---
+// Única página de la web. La cabecera y el pie son HTML fijo; el examen es la
+// aplicación de React (App), que se ejecuta en el navegador.
+import Base from '../layouts/Base.astro';
+import Cabecera from '../components/Cabecera.astro';
+import Pie from '../components/Pie.astro';
+import App from '../components/App';
+import { asignaturas } from '../lib/banco';
+import { validar } from '../lib/validar';
+
+// Esto se ejecuta al compilar: si algún banco de preguntas tiene un error, se para aquí.
+validar(asignaturas);
+---
+
+<Base titulo="Exámenes SMR" descripcion="Exámenes tipo test para preparar Redes Locales, Sistemas Operativos Monopuesto y Montaje y Mantenimiento de Equipos.">
+  <Cabecera />
+  <main class="contenedor">
+    <App client:only="react">
+      <div slot="fallback" class="cargando" aria-busy="true" aria-label="Cargando">
+        <div class="esqueleto titulo"></div>
+        <div class="esqueleto linea"></div>
+        <div class="esqueleto caja"></div>
+        <div class="esqueleto caja"></div>
+      </div>
+    </App>
+  </main>
+  <Pie />
+</Base>
