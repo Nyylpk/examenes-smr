@@ -1,11 +1,14 @@
 ---
 // Cabecera fija con el logo y el botón de modo claro/oscuro.
 // Qué icono y texto enseña el botón lo decide el CSS; el script solo cambia el modo al pulsar.
+
+// Carpeta donde vive la web ('/' en Cloudflare, '/examenes-smr/' en GitHub Pages).
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
 
 <header class="cabecera">
   <div class="contenedor cabecera-fila">
-    <a class="marca" href="/" id="ir-inicio">
+    <a class="marca" href={base} id="ir-inicio">
       <span class="marca-logo" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <rect x="8" y="2" width="8" height="4" rx="1"></rect>

@@ -8,6 +8,9 @@ interface Props {
 }
 
 const { titulo, descripcion } = Astro.props;
+
+// Carpeta donde vive la web ('/' en Cloudflare, '/examenes-smr/' en GitHub Pages).
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
 
 <!doctype html>
@@ -19,7 +22,7 @@ const { titulo, descripcion } = Astro.props;
     <meta name="description" content={descripcion} />
     <meta name="theme-color" content="#f3f5fa" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#060a13" media="(prefers-color-scheme: dark)" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href={base + 'favicon.svg'} />
     <script is:inline>
       // Aplica el modo claro u oscuro y el color de la asignatura elegidos antes de pintar, para que no parpadee.
       try {

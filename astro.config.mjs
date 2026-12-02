@@ -5,6 +5,9 @@ import react from '@astrojs/react';
 
 export default defineConfig({
   integrations: [react()],
+  // En GitHub Pages la web vive en /examenes-smr/; en Cloudflare, en la raíz.
+  // El flujo de GitHub (.github/workflows/pages.yml) pone BASE_PATH=/examenes-smr al compilar.
+  base: process.env.BASE_PATH || '/',
   vite: {
     build: {
       // El JavaScript de la app lleva dentro todas las preguntas (~560 kB, ~140 kB comprimido).

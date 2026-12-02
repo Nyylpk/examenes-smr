@@ -1,6 +1,6 @@
 # Exámenes SMR — instrucciones para Claude
 
-Web de exámenes tipo test de 1.º de SMR de Nyyl. Astro 7 + React 19 + TypeScript 7, publicada en Cloudflare Pages (proyecto `test-smr`, https://test-smr.pages.dev).
+Web de exámenes tipo test de 1.º de SMR de Nyyl. Astro 7 + React 19 + TypeScript 7. Se publica sola en GitHub Pages (https://nyylpk.github.io/examenes-smr/) con cada push a `main`, mediante `.github/workflows/pages.yml`. También se puede publicar en Cloudflare Pages (proyecto `test-smr`, https://test-smr.pages.dev) con `npm run deploy`.
 
 - Habla con Nyyl en español de España y explica el porqué de los cambios: está aprendiendo.
 - Edita los archivos existentes cambio a cambio (nada de scripts que reescriban archivos).
@@ -9,7 +9,8 @@ Web de exámenes tipo test de 1.º de SMR de Nyyl. Astro 7 + React 19 + TypeScri
 
 - `npm run dev`: servidor local en http://localhost:4321.
 - `npm run build`: `tsc --noEmit` + `astro build`. Si hay una errata en un banco de preguntas, falla aquí.
-- `npm run deploy`: compila y publica con Wrangler (necesita `npx wrangler login` en ese equipo).
+- Publicar en GitHub Pages: commit y `git push` a `main`. El flujo compila con `BASE_PATH=/examenes-smr` (la web vive en esa subcarpeta) y publica `dist`. Las rutas internas usan `import.meta.env.BASE_URL`: no pongas rutas absolutas como `/favicon.svg` a mano.
+- `npm run deploy`: compila en la raíz y publica en Cloudflare con Wrangler (necesita `npx wrangler login` en ese equipo).
 
 ## Bancos de preguntas (`src/data`)
 
